@@ -1,85 +1,90 @@
-# Dark Oath Micro
+# Dark Oath Micro (English)
 
-ตัวสร้างด่านเกมด้านข้างบนเครื่องตัวเอง รันด้วย CPU
+A local side-scrolling level generator running on CPU.
 
-คำสั่งภาษาไทยหรืออังกฤษสั้นๆ ถูกส่งให้โมเดลใน [Ollama](https://ollama.com) ครั้งเดียว โมเดลเลือกฉาก ตัวละคร และจำนวนศัตรู จากนั้นโปรเจกต์ประกอบสไปรต์ที่ลดขนาดจากโฟลเดอร์ `art/` แล้วเขียนเกมเป็นไฟล์ HTML ตัวเกมตอนเล่นไม่เรียกโมเดล
+A short Thai or English prompt is sent once to a model in [Ollama](https://ollama.com). The model selects the scene, characters, and enemy count. The project then assembles downscaled sprites from the `art/` folder and writes the game as a standalone HTML file. No model calls are made during gameplay.
 
-ตัวอย่างที่สร้างไว้แล้ว
+Pre-built examples:
 
-- `games/หมู่บ้าน-ชาวบ้านกับพันธมิตรโล่-โครงก-caf6/index.html`
-- `games/ซากปราสาท-0114/index.html`
+* `games/หมู่บ้าน-ชาวบ้านกับพันธมิตรโล่-โครงก-caf6/index.html`
+* `games/ซากปราสาท-0114/index.html`
 
-ชุดภาพและตัวสร้างด่านบน Hugging Face: https://huggingface.co/datasets/banyapon/dark-oath-micro
+Sprite kit and level generator on Hugging Face: https://huggingface.co/datasets/banyapon/dark-oath-micro
 
-ต้นฉบับหน้านั้นอยู่ที่ [`huggingface/README.md`](huggingface/README.md)
+The source for that page is located at [`huggingface/README.md`](https://www.google.com/search?q=huggingface/README.md)
 
-## สิ่งที่ต้องมี
+## Requirements
 
-- Python 3.10 ขึ้นไป และแพ็กเกจ Pillow
-- [Ollama](https://ollama.com) เปิดอยู่ที่ `http://127.0.0.1:11434`
-- โมเดลแชตใน Ollama เครื่องนี้ใช้ `huihui_ai/qwen3-abliterated:4b` เป็นค่าเริ่มต้น
-- โฟลเดอร์ `art/` ของเกม Dark Oath วางไว้ที่รากโปรเจกต์
+* Python 3.10 or higher and the Pillow package
+* [Ollama](https://ollama.com) running at `http://127.0.0.1:11434`
+* Chat model in Ollama defaults to `huihui_ai/qwen3-abliterated:4b`
+* The Dark Oath game's `art/` folder placed at the project root
 
-ติดตั้ง Pillow ถ้ายังไม่มี
+Install Pillow if not already installed:
 
 ```powershell
 pip install pillow
+
 ```
 
-## สร้างชุดภาพ
+## Build Sprite Kit
 
-ทำครั้งเดียว หรือทำใหม่ทุกครั้งที่เพิ่มตัวละครใน `art/`
+Run once, or re-run whenever new characters are added to `art/`:
 
 ```powershell
 python fit.py
+
 ```
 
-ได้ชุดภาพใน `model/kit/` พาเลต 24 สี ตัวละครสูงประมาณ 96 พิกเซล เปิด `model/kit/preview.png` เพื่อดูทั้งชุด ดูรายชื่อที่โมเดลเลือกได้ด้วย
+This generates the sprite kit in `model/kit/` with a 24-color palette and characters approximately 96 pixels tall. Open `model/kit/preview.png` to preview the entire kit, or list selectable names with:
 
 ```powershell
 python play.py --list
+
 ```
 
-## สร้างด่าน
+## Generate Levels
 
 ```powershell
 python play.py "ป่ามืด อัศวินดาบ พบคนถือขวาน 3 ตัว"
 python play.py "หมู่บ้าน ชาวบ้านกับพันธมิตรโล่ โครงกระดูก 4 ตัว"
 python play.py "ซากปราสาท บอสและลูกตุ้ม 2 ตัว"
+
 ```
 
-คำสั่งพิมพ์ทางไปยัง `games/<ชื่อด่าน>/index.html` เปิดไฟล์นั้นในเบราว์เซอร์
+The command prints the path to `games/<level-name>/index.html`. Open that file in a web browser.
 
-ถ้า Ollama ไม่ตอบ ใช้ตัวจับคำในเครื่องแทน
+If Ollama does not respond, use the local keyword matcher instead:
 
 ```powershell
 python play.py --no-llm "ซากปราสาท บอสและลูกตุ้ม 2 ตัว"
+
 ```
 
-## วิธีเล่น
+## Controls & Gameplay
 
-| ปุ่ม | การทำงาน |
+| Key | Action |
 | --- | --- |
-| A D หรือลูกศรซ้ายขวา | เดิน |
-| Space หรือ W | กระโดด |
-| J หรือ K หรือ Z | โจมตี เล่นครบ 4 เฟรม |
-| R | เริ่มด่านใหม่ |
+| A D or Left/Right Arrows | Move |
+| Space or W | Jump |
+| J, K, or Z | Attack (plays full 4-frame animation) |
+| R | Restart level |
 
-พลังชีวิตอยู่ที่มุมซ้ายบน เป็นช่องสีแดง ศัตรูที่พลังหมดจะล้มจนนอนลง แล้วค่อยจางหาย เคลียร์ศัตรูครบแล้วจอจะขึ้นว่าเคลียร์ด่าน
+Health is displayed as red bars in the top-left corner. Defeated enemies collapse and fade away. Clearing all enemies triggers the level-clear screen.
 
-## คำที่ใส่ในคำสั่งได้
+## Prompt Keywords
 
-ฉาก
+Scenes
 
-| คำ | ฉาก |
+| Keyword | Scene |
 | --- | --- |
-| ป่า, forest | ป่าและพื้นดิน |
-| หมู่บ้าน, village | บ้านและชาวบ้าน |
-| ซาก, ปราสาท, ruins | ซากปราสาทและพื้นหิน |
+| ป่า, forest | Forest and dirt ground |
+| หมู่บ้าน, village | Houses and villagers |
+| ซาก, ปราสาท, ruins | Castle ruins and stone ground |
 
-ตัวละครที่ใช้บ่อย
+Common Characters
 
-| คำ | ตัว |
+| Keyword | Character ID |
 | --- | --- |
 | อัศวิน, ดาบ | hero1 |
 | ค้อน, แดง | hero2 |
@@ -94,64 +99,72 @@ python play.py --no-llm "ซากปราสาท บอสและลูก
 | ลูกตุ้ม, โซ่ | enemy5 |
 | โครงกระดูก | skel1 |
 | บอส | boss1 |
-| ชาวบ้าน, ชาวนา | ชาวบ้านในด่าน |
+| ชาวบ้าน, ชาวนา | In-level villagers |
 
-ใส่ตัวเลขเพื่อกำหนดจำนวนศัตรู เช่น `3 ตัว` ถ้าไม่ใส่ชนิดศัตรู ด่านจะใช้ enemy1 คำว่า `สงบ` หรือ `ไม่มีศัตรู` จะไม่ใส่ศัตรู
+Include a number to specify the enemy count (e.g., `3 ตัว`). If no enemy type is specified, the level defaults to `enemy1`. Using `สงบ` or `ไม่มีศัตรู` spawns no enemies.
 
-## เปลี่ยนโมเดล
+## Change Model
 
-ค่าเริ่มต้นคือโมเดลที่ลงใน Ollama แล้ว เปลี่ยนได้ด้วยตัวแปรสภาพแวดล้อม
+The default is a model already pulled in Ollama. Override it via environment variables:
 
 ```powershell
 $env:QWLLP_MODEL = "qwen3.5:4b"
-$env:OLLAMA_HOST = "http://127.0.0.1:11434"
+$env:OLLAMA_HOST = "[http://127.0.0.1:11434](http://127.0.0.1:11434)"
 python play.py "ป่า อัศวินและขวาน 2 ตัว"
+
 ```
 
-ค่าเริ่มต้นบังคับให้คำขอรันบน CPU ถ้าต้องการให้ Ollama ใช้การ์ดจอ
+Requests are forced to run on CPU by default. To allow Ollama to use a GPU:
 
 ```powershell
 $env:QWLLP_GPU = "1"
+
 ```
 
-## ใช้ใน VS Code
+## Use in VS Code
 
-แชตในตัวแก้ไขเลือกโมเดลท้องถิ่นได้ ส่วนข้อความเติมบรรทัดของ GitHub Copilot ยังเป็นโมเดลของ GitHub
+The editor's chat supports local models, while GitHub Copilot inline completions still use GitHub's models.
 
-1. เปิดแอป Ollama ทิ้งไว้
-2. ใน VS Code ติดตั้งส่วนขยาย **Ollama** (`Ollama.ollama`) ใช้ VS Code 1.127 ขึ้นไป
-3. เปิดแชต แล้วเลือก `huihui_ai/qwen3-abliterated:4b` จากตัวเลือกโมเดล
+1. Keep the Ollama app running.
+2. In VS Code, install the **Ollama** extension (`Ollama.ollama`) (requires VS Code 1.127 or higher).
+3. Open Chat and select `huihui_ai/qwen3-abliterated:4b` from the model picker.
 
-สร้างด่านจากเทอร์มินัลของ VS Code ด้วย `python play.py` ตามด้านบน
+Generate levels from the VS Code terminal using `python play.py` as shown above.
 
-## ใช้ใน OpenCode
+## Use in OpenCode
 
 ```powershell
 npm install -g opencode-ai
 ollama launch opencode --model huihui_ai/qwen3-abliterated:4b
-```
-
-OpenCode ต้องการหน้าต่างบริบทอย่างน้อย 64k ถ้าเรียกเครื่องมือแล้วเงียบ ให้ขยายบริบทของโมเดลใน Ollama ก่อน โมเดล 4B เหมาะกับแชตและกับคำสั่งสร้างด่าน งานแก้ทั้งโปรเจกต์ควรใช้โมเดลเขียนโค้ดที่ใหญ่กว่า
-
-## โครงโฟลเดอร์
 
 ```
-art/            ภาพต้นฉบับของเกม
-fit.py          ลดภาพเป็นชุด model/kit
-play.py         ให้โมเดลวางด่าน แล้วเขียนเกม
-src/            ตัวลดภาพ ตัวแปลคำสั่ง และตัวเขียน HTML
-runtime/        หน้าเกมและเกมเอนจิน
-model/kit/      ชุดภาพที่ลดแล้ว สร้างโดย fit.py
-games/          ด่านที่สร้างแล้ว แต่ละโฟลเดอร์เปิด index.html ได้ทันที
-huggingface/    หน้า README สำหรับ Hugging Face
+
+OpenCode requires a context window of at least 64k. If tool calls hang or remain silent, increase the model's context length in Ollama first. A 4B model is well-suited for chat and level generation commands; use a larger coding model for project-wide edits.
+
+## Directory Structure
+
+```
+art/            Original game assets
+fit.py          Downscales sprites into model/kit
+play.py         Prompts the model for level layout and builds the HTML game
+src/            Sprite downscaler, prompt parser, and HTML builder
+runtime/        Game page template and game engine
+model/kit/      Downscaled sprite kit generated by fit.py
+games/          Generated levels; each folder's index.html opens directly in a browser
+huggingface/    README page for Hugging Face
+
 ```
 
-## ข้อจำกัด
+## Limitations
 
-เกมประกอบจากตัวละครที่มีใน `art/` โมเดลไม่ได้วาดคนใหม่ทั้งแผ่น เพิ่มภาพเข้า `art/sprites/<ชื่อ>/` ในรูปแบบ `<ชื่อ>_idle_1.png`, `_walk_1.png` ถึง `_walk_4.png`, `_attack_1.png` ถึง `_attack_4.png`, `_death_1.png` ถึง `_death_4.png` แล้วรัน `python fit.py` อีกครั้ง
+Levels are assembled from existing characters in `art/`; the model does not draw new sprite sheets from scratch. To add custom characters, place images in `art/sprites/<name>/` following the naming convention `<name>_idle_1.png`, `_walk_1.png` to `_walk_4.png`, `_attack_1.png` to `_attack_4.png`, and `_death_1.png` to `_death_4.png`, then run `python fit.py` again.
 
-ท่าโจมตีถูกย่อให้สูงใกล้ท่ายืน เพราะภาพต้นฉบับบางเฟรมวาดตัวเล็กกว่า ท่าตายใช้สัดส่วนของภาพต้นฉบับ คนนอนจึงเตี้ยและยาวตามลำตัว
+Attack frames are scaled to match the idle stance height because some original frames are drawn smaller. Death frames preserve original proportions, resulting in shorter, wider horizontal sprites.
 
-## ที่มาภาพ
+## Credits
 
-ไอคอนยาในด่านมาจากไอคอนของ Henrique Lazarini ภายใต้ CC BY ไฟล์ต้นทางคือ `art/sprites/Items/info.txt` ตัวละครและฉากที่เหลือเป็นภาพของเกม Dark Oath
+In-level potion icons are by Henrique Lazarini under CC BY (source: `art/sprites/Items/info.txt`). All remaining characters and environments are from the game Dark Oath.
+
+```
+
+```

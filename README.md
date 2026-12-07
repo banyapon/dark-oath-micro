@@ -9,7 +9,9 @@
 - `games/หมู่บ้าน-ชาวบ้านกับพันธมิตรโล่-โครงก-caf6/index.html`
 - `games/ซากปราสาท-0114/index.html`
 
-หน้าสำหรับอัปโหลดขึ้น Hugging Face อยู่ที่ [`huggingface/README.md`](huggingface/README.md)
+ชุดภาพและตัวสร้างด่านบน Hugging Face: https://huggingface.co/datasets/banyapon/dark-oath-micro
+
+ต้นฉบับหน้านั้นอยู่ที่ [`huggingface/README.md`](huggingface/README.md)
 
 ## สิ่งที่ต้องมี
 

@@ -17,6 +17,8 @@ Local CPU stage compiler for a side-view Dark Oath game. A short Thai or English
 
 This repository is the generator and the reduced kit. It is not a new set of neural-network weights.
 
+Source and the full art pack: https://github.com/banyapon/dark-oath-micro
+
 ## Use
 
 Requirements: Python 3.10+, Pillow, and Ollama on `http://127.0.0.1:11434`.
@@ -106,9 +108,13 @@ The potion icon is from Henrique Lazarini, CC BY. See `art/sprites/Items/info.tx
 Hugging Face renders `README.md` at the repository root. From a checkout of this project, the card in this file is the page to publish. Example for a dataset repo:
 
 ```powershell
-huggingface-cli repo create dark-oath-micro --type dataset
-huggingface-cli upload YOUR_NAME/dark-oath-micro huggingface/README.md README.md --repo-type dataset
-huggingface-cli upload YOUR_NAME/dark-oath-micro fit.py play.py src runtime model/kit --repo-type dataset
+hf repos create banyapon/dark-oath-micro --type dataset --public
+hf upload banyapon/dark-oath-micro huggingface/README.md README.md --repo-type dataset
+hf upload banyapon/dark-oath-micro fit.py fit.py --repo-type dataset
+hf upload banyapon/dark-oath-micro play.py play.py --repo-type dataset
+hf upload banyapon/dark-oath-micro src src --repo-type dataset
+hf upload banyapon/dark-oath-micro runtime runtime --repo-type dataset
+hf upload banyapon/dark-oath-micro model/kit model/kit --repo-type dataset
 ```
 
 Leave out `games/` and the original `art/` pack unless you mean to publish those files too.

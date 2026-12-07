@@ -1,0 +1,981 @@
+{
+  "name": "dark-oath-micro",
+  "palette": [
+    "#050506",
+    "#140b0d",
+    "#171315",
+    "#1b181a",
+    "#291919",
+    "#1d1f25",
+    "#331a1d",
+    "#2b2726",
+    "#3c2321",
+    "#541e21",
+    "#332a26",
+    "#39302e",
+    "#3a3636",
+    "#4b3b34",
+    "#3e3e40",
+    "#543e34",
+    "#653f31",
+    "#57514e",
+    "#6b5549",
+    "#7e5b48",
+    "#7f736b",
+    "#a07c62",
+    "#b19884",
+    "#dbc7a3"
+  ],
+  "ink": "#050506",
+  "sky": {
+    "wilds": "#141527",
+    "village": "#241c18",
+    "ruins": "#262231"
+  },
+  "tileSize": 32,
+  "tiles": {
+    "wilds": [
+      "tiles/wilds_0.png",
+      "tiles/wilds_1.png",
+      "tiles/wilds_2.png",
+      "tiles/wilds_3.png"
+    ],
+    "village": [
+      "tiles/wilds_0.png",
+      "tiles/wilds_1.png",
+      "tiles/wilds_2.png",
+      "tiles/wilds_3.png"
+    ],
+    "ruins": [
+      "tiles/ruins_0.png"
+    ]
+  },
+  "props": {
+    "wilds": [
+      "props/tree_1.png",
+      "props/tree_2.png",
+      "props/tree_3.png"
+    ],
+    "village": [
+      "props/tree_1.png",
+      "props/house_1.png",
+      "props/house_2.png",
+      "props/house_3.png"
+    ],
+    "ruins": [
+      "props/ruin_tree.png",
+      "props/tree_1.png",
+      "props/arch.png"
+    ]
+  },
+  "moon": "props/moon.png",
+  "pickup": "props/potion.png",
+  "actors": [
+    {
+      "id": "ally1",
+      "role": "ally",
+      "tags": [
+        "ally1",
+        "shield",
+        "tabard",
+        "โล่",
+        "พันธมิตร"
+      ],
+      "bodyW": 15,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/ally1_attack_1.png",
+          "actors/ally1_attack_2.png",
+          "actors/ally1_attack_3.png",
+          "actors/ally1_attack_4.png"
+        ],
+        "death": [
+          "actors/ally1_death_1.png",
+          "actors/ally1_death_2.png",
+          "actors/ally1_death_3.png",
+          "actors/ally1_death_4.png"
+        ],
+        "idle": [
+          "actors/ally1_idle_1.png",
+          "actors/ally1_idle_2.png",
+          "actors/ally1_idle_3.png",
+          "actors/ally1_idle_4.png"
+        ],
+        "walk": [
+          "actors/ally1_walk_1.png",
+          "actors/ally1_walk_2.png",
+          "actors/ally1_walk_3.png",
+          "actors/ally1_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "ally2",
+      "role": "ally",
+      "tags": [
+        "ally2",
+        "lancer",
+        "silver",
+        "หอกเงิน"
+      ],
+      "bodyW": 23,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/ally2_attack_1.png",
+          "actors/ally2_attack_2.png",
+          "actors/ally2_attack_3.png",
+          "actors/ally2_attack_4.png"
+        ],
+        "death": [
+          "actors/ally2_death_1.png",
+          "actors/ally2_death_2.png",
+          "actors/ally2_death_3.png",
+          "actors/ally2_death_4.png"
+        ],
+        "idle": [
+          "actors/ally2_idle_1.png",
+          "actors/ally2_idle_2.png",
+          "actors/ally2_idle_3.png",
+          "actors/ally2_idle_4.png"
+        ],
+        "walk": [
+          "actors/ally2_walk_1.png",
+          "actors/ally2_walk_2.png",
+          "actors/ally2_walk_3.png",
+          "actors/ally2_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "boss1",
+      "role": "enemy",
+      "tags": [
+        "boss1",
+        "boss",
+        "warlord",
+        "บอส",
+        "จอมทัพ"
+      ],
+      "bodyW": 20,
+      "bodyH": 124,
+      "frames": {
+        "attack": [
+          "actors/boss1_attack_1.png",
+          "actors/boss1_attack_2.png",
+          "actors/boss1_attack_3.png",
+          "actors/boss1_attack_4.png"
+        ],
+        "death": [
+          "actors/boss1_death_1.png",
+          "actors/boss1_death_2.png",
+          "actors/boss1_death_3.png",
+          "actors/boss1_death_4.png"
+        ],
+        "idle": [
+          "actors/boss1_idle_1.png",
+          "actors/boss1_idle_2.png",
+          "actors/boss1_idle_3.png",
+          "actors/boss1_idle_4.png"
+        ],
+        "walk": [
+          "actors/boss1_walk_1.png",
+          "actors/boss1_walk_2.png",
+          "actors/boss1_walk_3.png",
+          "actors/boss1_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "boss2",
+      "role": "enemy",
+      "tags": [
+        "boss2"
+      ],
+      "bodyW": 21,
+      "bodyH": 124,
+      "frames": {
+        "attack": [
+          "actors/boss2_attack_1.png",
+          "actors/boss2_attack_2.png",
+          "actors/boss2_attack_3.png",
+          "actors/boss2_attack_4.png"
+        ],
+        "death": [
+          "actors/boss2_death_1.png",
+          "actors/boss2_death_2.png",
+          "actors/boss2_death_3.png",
+          "actors/boss2_death_4.png"
+        ],
+        "idle": [
+          "actors/boss2_idle_1.png",
+          "actors/boss2_idle_2.png",
+          "actors/boss2_idle_3.png",
+          "actors/boss2_idle_4.png"
+        ]
+      }
+    },
+    {
+      "id": "boss3",
+      "role": "enemy",
+      "tags": [
+        "boss3"
+      ],
+      "bodyW": 19,
+      "bodyH": 124,
+      "frames": {
+        "attack": [
+          "actors/boss3_attack_1.png",
+          "actors/boss3_attack_2.png",
+          "actors/boss3_attack_3.png",
+          "actors/boss3_attack_4.png"
+        ],
+        "death": [
+          "actors/boss3_death_1.png",
+          "actors/boss3_death_2.png",
+          "actors/boss3_death_3.png",
+          "actors/boss3_death_4.png"
+        ],
+        "idle": [
+          "actors/boss3_idle_1.png",
+          "actors/boss3_idle_2.png",
+          "actors/boss3_idle_3.png",
+          "actors/boss3_idle_4.png"
+        ],
+        "walk": [
+          "actors/boss3_walk_1.png",
+          "actors/boss3_walk_2.png",
+          "actors/boss3_walk_3.png",
+          "actors/boss3_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "boss4",
+      "role": "enemy",
+      "tags": [
+        "boss4"
+      ],
+      "bodyW": 18,
+      "bodyH": 124,
+      "frames": {
+        "attack": [
+          "actors/boss4_attack_1.png",
+          "actors/boss4_attack_2.png",
+          "actors/boss4_attack_3.png",
+          "actors/boss4_attack_4.png"
+        ],
+        "death": [
+          "actors/boss4_death_1.png",
+          "actors/boss4_death_2.png",
+          "actors/boss4_death_3.png",
+          "actors/boss4_death_4.png"
+        ],
+        "idle": [
+          "actors/boss4_idle_1.png",
+          "actors/boss4_idle_2.png",
+          "actors/boss4_idle_3.png",
+          "actors/boss4_idle_4.png"
+        ],
+        "walk": [
+          "actors/boss4_walk_1.png",
+          "actors/boss4_walk_2.png",
+          "actors/boss4_walk_3.png",
+          "actors/boss4_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "boss5",
+      "role": "enemy",
+      "tags": [
+        "boss5"
+      ],
+      "bodyW": 41,
+      "bodyH": 124,
+      "frames": {
+        "attack": [
+          "actors/boss5_attack_1.png",
+          "actors/boss5_attack_2.png",
+          "actors/boss5_attack_3.png",
+          "actors/boss5_attack_4.png"
+        ],
+        "death": [
+          "actors/boss5_death_1.png",
+          "actors/boss5_death_2.png",
+          "actors/boss5_death_3.png",
+          "actors/boss5_death_4.png"
+        ],
+        "idle": [
+          "actors/boss5_idle_1.png",
+          "actors/boss5_idle_2.png",
+          "actors/boss5_idle_3.png",
+          "actors/boss5_idle_4.png"
+        ],
+        "walk": [
+          "actors/boss5_walk_1.png",
+          "actors/boss5_walk_2.png",
+          "actors/boss5_walk_3.png",
+          "actors/boss5_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "boss6",
+      "role": "enemy",
+      "tags": [
+        "boss6"
+      ],
+      "bodyW": 80,
+      "bodyH": 124,
+      "frames": {
+        "attack": [
+          "actors/boss6_attack_1.png",
+          "actors/boss6_attack_2.png",
+          "actors/boss6_attack_3.png",
+          "actors/boss6_attack_4.png"
+        ],
+        "death": [
+          "actors/boss6_death_1.png",
+          "actors/boss6_death_2.png",
+          "actors/boss6_death_3.png",
+          "actors/boss6_death_4.png"
+        ],
+        "idle": [
+          "actors/boss6_idle_1.png",
+          "actors/boss6_idle_2.png",
+          "actors/boss6_idle_3.png",
+          "actors/boss6_idle_4.png"
+        ],
+        "walk": [
+          "actors/boss6_walk_1.png",
+          "actors/boss6_walk_2.png",
+          "actors/boss6_walk_3.png",
+          "actors/boss6_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "boss7",
+      "role": "enemy",
+      "tags": [
+        "boss7"
+      ],
+      "bodyW": 72,
+      "bodyH": 124,
+      "frames": {
+        "attack": [
+          "actors/boss7_attack_1.png",
+          "actors/boss7_attack_2.png",
+          "actors/boss7_attack_3.png",
+          "actors/boss7_attack_4.png"
+        ],
+        "death": [
+          "actors/boss7_death_1.png",
+          "actors/boss7_death_2.png",
+          "actors/boss7_death_3.png",
+          "actors/boss7_death_4.png"
+        ],
+        "idle": [
+          "actors/boss7_idle_1.png",
+          "actors/boss7_idle_2.png",
+          "actors/boss7_idle_3.png",
+          "actors/boss7_idle_4.png"
+        ],
+        "walk": [
+          "actors/boss7_walk_1.png",
+          "actors/boss7_walk_2.png",
+          "actors/boss7_walk_3.png",
+          "actors/boss7_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "enemy1",
+      "role": "enemy",
+      "tags": [
+        "enemy1",
+        "axe",
+        "horn",
+        "ขวาน",
+        "เขา"
+      ],
+      "bodyW": 18,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/enemy1_attack_1.png",
+          "actors/enemy1_attack_2.png",
+          "actors/enemy1_attack_3.png",
+          "actors/enemy1_attack_4.png"
+        ],
+        "death": [
+          "actors/enemy1_death_1.png",
+          "actors/enemy1_death_2.png",
+          "actors/enemy1_death_3.png",
+          "actors/enemy1_death_4.png"
+        ],
+        "idle": [
+          "actors/enemy1_idle_1.png",
+          "actors/enemy1_idle_2.png",
+          "actors/enemy1_idle_3.png",
+          "actors/enemy1_idle_4.png"
+        ],
+        "walk": [
+          "actors/enemy1_walk_1.png",
+          "actors/enemy1_walk_2.png",
+          "actors/enemy1_walk_3.png",
+          "actors/enemy1_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "enemy2",
+      "role": "enemy",
+      "tags": [
+        "enemy2",
+        "mage",
+        "witch",
+        "staff",
+        "แม่มด",
+        "คทา",
+        "ม่วง"
+      ],
+      "bodyW": 16,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/enemy2_attack_1.png",
+          "actors/enemy2_attack_2.png",
+          "actors/enemy2_attack_3.png",
+          "actors/enemy2_attack_4.png"
+        ],
+        "death": [
+          "actors/enemy2_death_1.png",
+          "actors/enemy2_death_2.png",
+          "actors/enemy2_death_3.png",
+          "actors/enemy2_death_4.png"
+        ],
+        "idle": [
+          "actors/enemy2_idle_1.png",
+          "actors/enemy2_idle_2.png",
+          "actors/enemy2_idle_3.png",
+          "actors/enemy2_idle_4.png"
+        ],
+        "walk": [
+          "actors/enemy2_walk_1.png",
+          "actors/enemy2_walk_2.png",
+          "actors/enemy2_walk_3.png",
+          "actors/enemy2_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "enemy3",
+      "role": "enemy",
+      "tags": [
+        "enemy3",
+        "bell",
+        "ระฆัง"
+      ],
+      "bodyW": 23,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/enemy3_attack_1.png",
+          "actors/enemy3_attack_2.png",
+          "actors/enemy3_attack_3.png",
+          "actors/enemy3_attack_4.png"
+        ],
+        "death": [
+          "actors/enemy3_death_1.png",
+          "actors/enemy3_death_2.png",
+          "actors/enemy3_death_3.png",
+          "actors/enemy3_death_4.png"
+        ],
+        "idle": [
+          "actors/enemy3_idle_1.png",
+          "actors/enemy3_idle_2.png",
+          "actors/enemy3_idle_3.png",
+          "actors/enemy3_idle_4.png"
+        ],
+        "walk": [
+          "actors/enemy3_walk_1.png",
+          "actors/enemy3_walk_2.png",
+          "actors/enemy3_walk_3.png",
+          "actors/enemy3_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "enemy4",
+      "role": "enemy",
+      "tags": [
+        "enemy4",
+        "paladin",
+        "หอกขาว",
+        "เกราะขาว"
+      ],
+      "bodyW": 17,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/enemy4_attack_1.png",
+          "actors/enemy4_attack_2.png",
+          "actors/enemy4_attack_3.png",
+          "actors/enemy4_attack_4.png"
+        ],
+        "death": [
+          "actors/enemy4_death_1.png",
+          "actors/enemy4_death_2.png",
+          "actors/enemy4_death_3.png",
+          "actors/enemy4_death_4.png"
+        ],
+        "idle": [
+          "actors/enemy4_idle_1.png",
+          "actors/enemy4_idle_2.png",
+          "actors/enemy4_idle_3.png",
+          "actors/enemy4_idle_4.png"
+        ],
+        "walk": [
+          "actors/enemy4_walk_1.png",
+          "actors/enemy4_walk_2.png",
+          "actors/enemy4_walk_3.png",
+          "actors/enemy4_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "enemy5",
+      "role": "enemy",
+      "tags": [
+        "enemy5",
+        "flail",
+        "chain",
+        "ลูกตุ้ม",
+        "โซ่",
+        "หน้ากาก"
+      ],
+      "bodyW": 12,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/enemy5_attack_1.png",
+          "actors/enemy5_attack_2.png",
+          "actors/enemy5_attack_3.png",
+          "actors/enemy5_attack_4.png"
+        ],
+        "death": [
+          "actors/enemy5_death_1.png",
+          "actors/enemy5_death_2.png",
+          "actors/enemy5_death_3.png",
+          "actors/enemy5_death_4.png"
+        ],
+        "idle": [
+          "actors/enemy5_idle_1.png",
+          "actors/enemy5_idle_2.png",
+          "actors/enemy5_idle_3.png",
+          "actors/enemy5_idle_4.png"
+        ],
+        "walk": [
+          "actors/enemy5_walk_1.png",
+          "actors/enemy5_walk_2.png",
+          "actors/enemy5_walk_3.png",
+          "actors/enemy5_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "enemy6",
+      "role": "enemy",
+      "tags": [
+        "enemy6",
+        "crusader",
+        "อัศวินแดง",
+        "ไม้กางเขน"
+      ],
+      "bodyW": 21,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/enemy6_attack_1.png",
+          "actors/enemy6_attack_2.png",
+          "actors/enemy6_attack_3.png",
+          "actors/enemy6_attack_4.png"
+        ],
+        "death": [
+          "actors/enemy6_death_1.png",
+          "actors/enemy6_death_2.png",
+          "actors/enemy6_death_3.png",
+          "actors/enemy6_death_4.png"
+        ],
+        "idle": [
+          "actors/enemy6_idle_1.png",
+          "actors/enemy6_idle_2.png",
+          "actors/enemy6_idle_3.png",
+          "actors/enemy6_idle_4.png"
+        ],
+        "walk": [
+          "actors/enemy6_walk_1.png",
+          "actors/enemy6_walk_2.png",
+          "actors/enemy6_walk_3.png",
+          "actors/enemy6_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "hero1",
+      "role": "player",
+      "tags": [
+        "hero1",
+        "knight",
+        "sword",
+        "blue",
+        "อัศวิน",
+        "ดาบ",
+        "น้ำเงิน"
+      ],
+      "bodyW": 15,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/hero1_attack_1.png",
+          "actors/hero1_attack_2.png",
+          "actors/hero1_attack_3.png",
+          "actors/hero1_attack_4.png"
+        ],
+        "death": [
+          "actors/hero1_death_1.png",
+          "actors/hero1_death_2.png",
+          "actors/hero1_death_3.png",
+          "actors/hero1_death_4.png"
+        ],
+        "idle": [
+          "actors/hero1_idle_1.png",
+          "actors/hero1_idle_2.png",
+          "actors/hero1_idle_3.png",
+          "actors/hero1_idle_4.png"
+        ],
+        "walk": [
+          "actors/hero1_walk_1.png",
+          "actors/hero1_walk_2.png",
+          "actors/hero1_walk_3.png",
+          "actors/hero1_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "hero2",
+      "role": "player",
+      "tags": [
+        "hero2",
+        "hammer",
+        "red",
+        "ค้อน",
+        "แดง"
+      ],
+      "bodyW": 16,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/hero2_attack_1.png",
+          "actors/hero2_attack_2.png",
+          "actors/hero2_attack_3.png",
+          "actors/hero2_attack_4.png"
+        ],
+        "death": [
+          "actors/hero2_death_1.png",
+          "actors/hero2_death_2.png",
+          "actors/hero2_death_3.png",
+          "actors/hero2_death_4.png"
+        ],
+        "idle": [
+          "actors/hero2_idle_1.png",
+          "actors/hero2_idle_2.png",
+          "actors/hero2_idle_3.png",
+          "actors/hero2_idle_4.png"
+        ],
+        "walk": [
+          "actors/hero2_walk_1.png",
+          "actors/hero2_walk_2.png",
+          "actors/hero2_walk_3.png",
+          "actors/hero2_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "hero3",
+      "role": "player",
+      "tags": [
+        "hero3",
+        "archer",
+        "bow",
+        "ธนู",
+        "หน้าไม้"
+      ],
+      "bodyW": 17,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/hero3_attack_1.png",
+          "actors/hero3_attack_2.png",
+          "actors/hero3_attack_3.png",
+          "actors/hero3_attack_4.png"
+        ],
+        "death": [
+          "actors/hero3_death_1.png",
+          "actors/hero3_death_2.png",
+          "actors/hero3_death_3.png",
+          "actors/hero3_death_4.png"
+        ],
+        "idle": [
+          "actors/hero3_idle_1.png",
+          "actors/hero3_idle_2.png",
+          "actors/hero3_idle_3.png",
+          "actors/hero3_idle_4.png"
+        ],
+        "walk": [
+          "actors/hero3_walk_1.png",
+          "actors/hero3_walk_2.png",
+          "actors/hero3_walk_3.png",
+          "actors/hero3_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "hero4",
+      "role": "player",
+      "tags": [
+        "hero4",
+        "spear",
+        "lance",
+        "หอก"
+      ],
+      "bodyW": 17,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/hero4_attack_1.png",
+          "actors/hero4_attack_2.png",
+          "actors/hero4_attack_3.png",
+          "actors/hero4_attack_4.png"
+        ],
+        "death": [
+          "actors/hero4_death_1.png",
+          "actors/hero4_death_2.png",
+          "actors/hero4_death_3.png",
+          "actors/hero4_death_4.png"
+        ],
+        "idle": [
+          "actors/hero4_idle_1.png",
+          "actors/hero4_idle_2.png",
+          "actors/hero4_idle_3.png",
+          "actors/hero4_idle_4.png"
+        ],
+        "walk": [
+          "actors/hero4_walk_1.png",
+          "actors/hero4_walk_2.png",
+          "actors/hero4_walk_3.png",
+          "actors/hero4_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "skel1",
+      "role": "enemy",
+      "tags": [
+        "skel1",
+        "skeleton",
+        "skull",
+        "โครงกระดูก",
+        "หัวกะโหลก"
+      ],
+      "bodyW": 24,
+      "bodyH": 96,
+      "frames": {
+        "attack": [
+          "actors/skel1_attack_1.png",
+          "actors/skel1_attack_2.png",
+          "actors/skel1_attack_3.png",
+          "actors/skel1_attack_4.png"
+        ],
+        "death": [
+          "actors/skel1_death_1.png",
+          "actors/skel1_death_2.png",
+          "actors/skel1_death_3.png",
+          "actors/skel1_death_4.png"
+        ],
+        "idle": [
+          "actors/skel1_idle_1.png",
+          "actors/skel1_idle_2.png",
+          "actors/skel1_idle_3.png",
+          "actors/skel1_idle_4.png"
+        ],
+        "walk": [
+          "actors/skel1_walk_1.png",
+          "actors/skel1_walk_2.png",
+          "actors/skel1_walk_3.png",
+          "actors/skel1_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "bram",
+      "role": "npc",
+      "tags": [
+        "bram",
+        "rake",
+        "คราด",
+        "หมวก"
+      ],
+      "bodyW": 16,
+      "bodyH": 88,
+      "frames": {
+        "idle": [
+          "actors/bram_idle_1.png",
+          "actors/bram_idle_2.png",
+          "actors/bram_idle_3.png",
+          "actors/bram_idle_4.png"
+        ],
+        "walk": [
+          "actors/bram_walk_1.png",
+          "actors/bram_walk_2.png",
+          "actors/bram_walk_3.png",
+          "actors/bram_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "edrick",
+      "role": "npc",
+      "tags": [
+        "edrick",
+        "pitchfork",
+        "ส้อม"
+      ],
+      "bodyW": 12,
+      "bodyH": 88,
+      "frames": {
+        "idle": [
+          "actors/edrick_idle_1.png",
+          "actors/edrick_idle_2.png",
+          "actors/edrick_idle_3.png",
+          "actors/edrick_idle_4.png"
+        ],
+        "walk": [
+          "actors/edrick_walk_1.png",
+          "actors/edrick_walk_2.png",
+          "actors/edrick_walk_3.png",
+          "actors/edrick_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "lira",
+      "role": "npc",
+      "tags": [
+        "lira",
+        "villager",
+        "farmer",
+        "hoe",
+        "ชาวบ้าน",
+        "ชาวนา",
+        "จอบ"
+      ],
+      "bodyW": 13,
+      "bodyH": 88,
+      "frames": {
+        "idle": [
+          "actors/lira_idle_1.png",
+          "actors/lira_idle_2.png",
+          "actors/lira_idle_3.png",
+          "actors/lira_idle_4.png"
+        ],
+        "walk": [
+          "actors/lira_walk_1.png",
+          "actors/lira_walk_2.png",
+          "actors/lira_walk_3.png",
+          "actors/lira_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "mera",
+      "role": "npc",
+      "tags": [
+        "mera",
+        "broom",
+        "ไม้กวาด",
+        "ผ้ากันเปื้อน"
+      ],
+      "bodyW": 12,
+      "bodyH": 88,
+      "frames": {
+        "idle": [
+          "actors/mera_idle_1.png",
+          "actors/mera_idle_2.png",
+          "actors/mera_idle_3.png",
+          "actors/mera_idle_4.png"
+        ],
+        "walk": [
+          "actors/mera_walk_1.png",
+          "actors/mera_walk_2.png",
+          "actors/mera_walk_3.png",
+          "actors/mera_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "nessa",
+      "role": "npc",
+      "tags": [
+        "nessa",
+        "elder",
+        "ผู้อาวุโส"
+      ],
+      "bodyW": 12,
+      "bodyH": 88,
+      "frames": {
+        "idle": [
+          "actors/nessa_idle_1.png",
+          "actors/nessa_idle_2.png",
+          "actors/nessa_idle_3.png",
+          "actors/nessa_idle_4.png"
+        ],
+        "walk": [
+          "actors/nessa_walk_1.png",
+          "actors/nessa_walk_2.png",
+          "actors/nessa_walk_3.png",
+          "actors/nessa_walk_4.png"
+        ]
+      }
+    },
+    {
+      "id": "torv",
+      "role": "npc",
+      "tags": [
+        "torv",
+        "shepherd",
+        "คนเลี้ยง",
+        "ไม้เท้า"
+      ],
+      "bodyW": 12,
+      "bodyH": 88,
+      "frames": {
+        "idle": [
+          "actors/torv_idle_1.png",
+          "actors/torv_idle_2.png",
+          "actors/torv_idle_3.png",
+          "actors/torv_idle_4.png"
+        ],
+        "walk": [
+          "actors/torv_walk_1.png",
+          "actors/torv_walk_2.png",
+          "actors/torv_walk_3.png",
+          "actors/torv_walk_4.png"
+        ]
+      }
+    }
+  ]
+}

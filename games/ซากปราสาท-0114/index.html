@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ซากปราสาท</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0c0d10; color: #d9d3c7; font-family: "Leelawadee UI", Tahoma, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  canvas { width: min(100vw, calc((100vh - 72px) * 16 / 9)); height: auto; image-rendering: pixelated; image-rendering: crisp-edges; background: #000; outline: none; }
+  p { margin: 0 16px; font-size: 14px; opacity: 0.82; }
+  .credit { font-size: 12px; opacity: 0.45; }
+</style>
+</head>
+<body>
+<canvas id="c" width="480" height="270" tabindex="0"></canvas>
+<p>A D เดิน · Space กระโดด · J โจมตี · R เริ่มใหม่</p>
+<p class="credit">ชุดภาพลดจาก art ของ Dark Oath · ไอคอนยา: Henrique Lazarini, CC BY</p>
+<script id="spec" type="application/json">{"title": "ซากปราสาท", "sky": "#262231", "tile": 32, "worldW": 1312, "tiles": ["assets/ruins_0.png"], "moon": "assets/moon.png", "props": [{"file": "assets/ruin_tree.png", "x": 348}, {"file": "assets/arch.png", "x": 590}, {"file": "assets/tree_1.png", "x": 780}, {"file": "assets/tree_1.png", "x": 1037}, {"file": "assets/tree_1.png", "x": 1264}], "pickups": [{"file": "assets/potion.png", "x": 300}, {"file": "assets/potion.png", "x": 640}, {"file": "assets/potion.png", "x": 980}], "actors": [{"id": "hero1", "role": "player", "x": 96, "hp": 5, "speed": 120, "sight": 0, "range": 115, "bodyW": 15, "bodyH": 96, "frames": {"attack": ["assets/hero1_attack_1.png", "assets/hero1_attack_2.png", "assets/hero1_attack_3.png", "assets/hero1_attack_4.png"], "death": ["assets/hero1_death_1.png", "assets/hero1_death_2.png", "assets/hero1_death_3.png", "assets/hero1_death_4.png"], "idle": ["assets/hero1_idle_1.png", "assets/hero1_idle_2.png", "assets/hero1_idle_3.png", "assets/hero1_idle_4.png"], "walk": ["assets/hero1_walk_1.png", "assets/hero1_walk_2.png", "assets/hero1_walk_3.png", "assets/hero1_walk_4.png"]}}, {"id": "enemy5", "role": "enemy", "x": 560, "hp": 3, "speed": 48, "sight": 170, "range": 85, "bodyW": 12, "bodyH": 96, "frames": {"attack": ["assets/enemy5_attack_1.png", "assets/enemy5_attack_2.png", "assets/enemy5_attack_3.png", "assets/enemy5_attack_4.png"], "death": ["assets/enemy5_death_1.png", "assets/enemy5_death_2.png", "assets/enemy5_death_3.png", "assets/enemy5_death_4.png"], "idle": ["assets/enemy5_idle_1.png", "assets/enemy5_idle_2.png", "assets/enemy5_idle_3.png", "assets/enemy5_idle_4.png"], "walk": ["assets/enemy5_walk_1.png", "assets/enemy5_walk_2.png", "assets/enemy5_walk_3.png", "assets/enemy5_walk_4.png"]}}, {"id": "enemy5", "role": "enemy", "x": 746, "hp": 3, "speed": 48, "sight": 170, "range": 90, "bodyW": 12, "bodyH": 96, "frames": {"attack": ["assets/enemy5_attack_1.png", "assets/enemy5_attack_2.png", "assets/enemy5_attack_3.png", "assets/enemy5_attack_4.png"], "death": ["assets/enemy5_death_1.png", "assets/enemy5_death_2.png", "assets/enemy5_death_3.png", "assets/enemy5_death_4.png"], "idle": ["assets/enemy5_idle_1.png", "assets/enemy5_idle_2.png", "assets/enemy5_idle_3.png", "assets/enemy5_idle_4.png"], "walk": ["assets/enemy5_walk_1.png", "assets/enemy5_walk_2.png", "assets/enemy5_walk_3.png", "assets/enemy5_walk_4.png"]}}, {"id": "boss1", "role": "enemy", "x": 1132, "hp": 8, "speed": 36, "sight": 220, "range": 90, "bodyW": 20, "bodyH": 124, "frames": {"attack": ["assets/boss1_attack_1.png", "assets/boss1_attack_2.png", "assets/boss1_attack_3.png", "assets/boss1_attack_4.png"], "death": ["assets/boss1_death_1.png", "assets/boss1_death_2.png", "assets/boss1_death_3.png", "assets/boss1_death_4.png"], "idle": ["assets/boss1_idle_1.png", "assets/boss1_idle_2.png", "assets/boss1_idle_3.png", "assets/boss1_idle_4.png"], "walk": ["assets/boss1_walk_1.png", "assets/boss1_walk_2.png", "assets/boss1_walk_3.png", "assets/boss1_walk_4.png"]}}]}</script>
+<script src="game.js"></script>
+</body>
+</html>
